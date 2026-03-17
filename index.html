@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 ULTIMATE</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Orbitron',sans-serif}
+body{background:#000;color:#fff;overflow-x:hidden}
+
+.nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;padding:15px 30px;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);z-index:1000}
+.nav h1{color:#ff1e1e}
+.nav a{color:#fff;margin-left:20px;text-decoration:none}
+
+.hero{height:100vh;background:url('./img1.jpg') center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero h2{font-size:5rem;color:#ff1e1e;text-shadow:0 0 40px red;animation:fadeIn 2s}
+.hero p{opacity:.7}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(40px)}to{opacity:1}}
+
+.car{position:fixed;bottom:20px;left:-300px;width:220px;animation:drive 6s linear infinite;z-index:999}
+@keyframes drive{0%{left:-300px}100%{left:110%}}
+
+.section{padding:80px 20px;text-align:center}
+.section h3{color:#ff1e1e;margin-bottom:30px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.card{background:#111;border-radius:15px;overflow:hidden;transition:.4s;cursor:pointer}
+.card:hover{transform:scale(1.05);box-shadow:0 0 30px red}
+.card img{width:100%;height:300px;object-fit:cover}
+.card p{padding:15px}
+
+.driver img{width:150px;border-radius:50%;border:3px solid red}
+
+.modal{display:none;position:fixed;top:0;width:100%;height:100%;background:rgba(0,0,0,.95);justify-content:center;align-items:center;z-index:2000}
+.modal img{max-width:90%;max-height:90%}
+
+.music-btn,.engine-btn{position:fixed;padding:12px 18px;border-radius:10px;cursor:pointer;z-index:2000}
+.music-btn{right:20px;bottom:20px;background:red;color:#fff}
+.engine-btn{left:20px;bottom:20px;background:#111;color:#fff;border:1px solid red}
+
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+<h1>F1</h1>
+<div>
+<a href="#">Home</a>
+<a href="#news">Moments</a>
+<a href="#drivers">Drivers</a>
+</div>
+</div>
+
+<section class="hero">
+<h2>FORMULA 1</h2>
+<p>ULTIMATE FERRARI EXPERIENCE</p>
+</section>
+
+<!-- dùng ảnh thay vì xe (tránh lỗi png) -->
+<img class="car" src="./img2.jpg">
+
+<section class="section" id="news">
+<h3>Ferrari Moments</h3>
+<div class="grid">
+<div class="card" onclick="openImg(this)"><img src="./img2.jpg"><p>Hamilton Era</p></div>
+<div class="card" onclick="openImg(this)"><img src="./img3.jpg"><p>Helmet Detail</p></div>
+<div class="card" onclick="openImg(this)"><img src="./img4.jpg"><p>Ferrari Legacy</p></div>
+<div class="card" onclick="openImg(this)"><img src="./img5.jpg"><p>Team Power</p></div>
+</div>
+</section>
+
+<section class="section" id="drivers">
+<h3>Driver</h3>
+<div class="driver">
+<img src="./img2.jpg">
+<h2>Lewis Hamilton</h2>
+<p>Ferrari 2025</p>
+</div>
+</section>
+
+<div class="modal" id="modal" onclick="closeModal()"><img id="modalImg"></div>
+
+<button class="music-btn" onclick="toggleMusic()">🔊 Music</button>
+<button class="engine-btn" onclick="playEngine()">🏎️ BOOST</button>
+
+<!-- nhạc -->
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<!-- engine mạnh hơn -->
+<audio id="engine">
+<source src="https://www.soundjay.com/transportation/car-acceleration-1.mp3">
+</audio>
+
+<script>
+function openImg(el){
+let src=el.querySelector('img').src;
+document.getElementById('modalImg').src=src;
+document.getElementById('modal').style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+
+let music=document.getElementById('music');
+function toggleMusic(){music.paused?music.play():music.pause();}
+
+function playEngine(){
+let e=document.getElementById('engine');
+e.currentTime=0;
+e.play();
+}
+</script>
+
+</body>
+</html>
